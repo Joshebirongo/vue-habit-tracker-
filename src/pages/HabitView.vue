@@ -5,6 +5,8 @@ import { ref, computed, watch, h } from 'vue';
 import HabitCard from "../components/HabitForm.vue";
 import HabitForm from "../components/HabitForm.vue";
 import StatsCard from "../components/HabitForm.vue";
+// Import the page CSS styles
+import "../styles/HabitView.css";
 
 // Define the variable reference (data type)
 const habits = ref(

@@ -1,49 +1,19 @@
 <script setup>
 // Import the Vue,js function to manage the page
-import { ref, computed, watch } from "vue";
+import { watch } from "vue";
 // Import the page components
 import HabitCard from "../components/HabitCard.vue";
 import HabitForm from "../components/HabitForm.vue";
 import StatsCard from "../components/StatsCard.vue";
-// Import the page CSS style
-import "../styles/HabitView.css";
+// Import the shared composable
+import useHabits from "../composables/useHabits.js";
+// Import the page CSS styles
+import "../styles/pages/HabitView.css";
 
-// Define the variable reference (data type)
-const habits = ref(
-    [
-        {
-            id: 1,
-            name: "Morning Run",
-            category: "Fitness",
-            priority: "High",
-            completed: true
-        },
-        {
-            id: 2,
-            name: "Read Book",
-            category: "Learning",
-            priority: "Medium",
-            completed: false
-        }
-    ]
-);
+// Destructure everything needed from the shared composable
+const { habits, total, completed, pending, addHabit, toggleHabit } = useHabits();
 
-const addHabit = (habit) => {
-    habits.value.push({...habit, id: Date.now()});
-};
-
-const toggleHabit = (id) => {
-    const habit = habits.value.find(item => item.id === id);
-
-    habit.completed = !habit.completed;
-};
-
-const total = computed(() => habits.value.length);
-
-const completed = computed(() => habits.value.filter(h => h.completed).length);
-
-const pending = computed(() => total.value - completed.value);
-
+// Watch for habit changes (deep)
 watch(habits, () => { console.log("habits updated"); }, { deep: true });
 
 </script>
@@ -62,13 +32,13 @@ watch(habits, () => { console.log("habits updated"); }, { deep: true });
 
     <section class="stats-grid">
 
-        <StatsCard title="Total" :value="total" />
+        <StatsCard title="Total"     :value="total" />
         <StatsCard title="Completed" :value="completed" />
-        <StatsCard title="Pending" :value="pending" />
+        <StatsCard title="Pending"   :value="pending" />
 
     </section>
 
-    <HabitForm @create="addHabit"/>
+    <HabitForm @create="addHabit" />
 
     <section class="habits-grid">
 
